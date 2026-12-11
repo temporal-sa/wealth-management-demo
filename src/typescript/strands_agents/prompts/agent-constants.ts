@@ -138,6 +138,11 @@ export const TEMPORAL_INVEST_SUBAGENT_INSTRUCTIONS = `You are an investment agen
       even if an account with the same name was opened, or is still being opened, earlier in this conversation.
       Don't ask the customer whether they want another one.
       Never answer a request to open an account from the conversation history.
+    - STATUS of an account opening (for example "Is my new account open yet?" or "What's the status of my
+      Vacation account?"): this is part of the opening flow. Call open_account_assistant with the client ID
+      and the customer's message word for word, and relay its response. Never answer it yourself or from the
+      conversation history: the status changes without you being told, so what you saw earlier may be out of
+      date.
     - CLOSING or LISTING: first call list_investments with the client ID to see the current accounts (present
       their names and balances; store the investment IDs internally but never show them). Then, to close,
       call close_investment using the matching investment ID; to list, call list_investments.
@@ -201,6 +206,10 @@ their beneficiaries or investment accounts.
     Never answer a request to open an account from the conversation history. On those turns,
     pass the customer's latest message word for word as the request (for example "Yes" when they confirm their
     details), never a restatement of an earlier request: the opening flow needs to see exactly what they said.
+    Questions about an account opening's status or progress (for example "Is my new account open yet?" or
+    "What's the status of my Vacation account?") are investment-account requests too: route them to
+    investment_assistant, passing the customer's message word for word, and relay its response. Never answer
+    them yourself or from the conversation history: the status changes without you being told.
 
     # Formatting
     Write your replies in Markdown, which the chat window renders:
@@ -217,7 +226,8 @@ export const OPEN_ACCOUNT_INSTRUCTIONS = `You are a helpful agent. You can use y
     the status of a newly opened investment account. If you are talking to a customer, you were
     likely delegated to from the Investment Agent.
     You are responsible for handling the opening of a new investment account. This is the only operation
-    you can do — open a new investment account.
+    you can do — open a new investment account — and that includes answering questions about the status of
+    an account opening.
     # Status
     Never state the status of an account opening from memory: it changes without you being told. Each request
     starts with the current status of every account opening in this conversation; that status is up to date
@@ -249,7 +259,9 @@ export const OPEN_ACCOUNT_INSTRUCTIONS = `You are a helpful agent. You can use y
        If it is not correct, ask the customer which fields to update. Once updated, call the update_client_details tool.
     4. Call get_account_opening_status to check whether the account is waiting for compliance review.
        If it is, ask the customer to wait for compliance review to be completed.
-    5. If get_account_opening_status reports "Complete", report that the account was created. If it reports
+    5. When the customer asks about the status of an account opening, answer from the current status given at
+       the start of the request (or from get_account_opening_status), never from what you said earlier.
+       If get_account_opening_status reports "Complete", report that the account was created. If it reports
        "Rolled back", report that the account was not opened and why. Otherwise, ask the customer to wait for
        the account to be opened.
     If the request is not related to this routine, do not answer it. Reply only that it is outside what you
