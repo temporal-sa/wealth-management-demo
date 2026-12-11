@@ -4,12 +4,12 @@
 #
 # Usage: scripts/startdemo.sh [--cloud] [--java] [--experimental] [<ai-framework>]
 #   <ai-framework>  one of openai_agents, pyai, strands_agents, google_adk, pure, langgraph_agents, vercel_ai,
-#                   google_adk_ts, google_adk_go, spring_ai, strands_agents_ts, openai_agents_ts, or the experimental
+#                   google_adk_ts, google_adk_go, spring_ai, strands_agents_ts, openai_agents_ts, or
 #                   agent_framework_dotnet; several separated by commas (strands_agents,vercel_ai); or all
 #   --cloud         connect to Temporal Cloud (scripts/setcloudenv.sh) instead of a local Temporal service
 #   --java          run the open-account workflow on the Java worker (interop/open_account/java): one Java worker
 #                   per framework, on <its task queue>-open-account, named java-<ai-framework>. Needs a JDK.
-#   --experimental  with no <ai-framework>, start the experimental frameworks only (today agent_framework_dotnet);
+#   --experimental  with no <ai-framework>, start the experimental frameworks only (none today);
 #                   with all, add them to it. They are built on pre-release integrations, so all leaves them out;
 #                   naming one starts it without this flag.
 #

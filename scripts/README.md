@@ -28,9 +28,12 @@ scripts/startdemo.sh --experimental          # the experimental frameworks only
 scripts/startdemo.sh --experimental all      # all, with the experimental frameworks too
 ```
 
-`all` leaves out the experimental frameworks, which are built on pre-release Temporal integrations (today the
-Microsoft Agent Framework one, `agent_framework_dotnet`). `--experimental` on its own starts just them, and
-`--experimental all` adds them to all; naming one also starts it. Each starts with a warning that it's experimental. It needs the .NET 10 SDK, which the script checks only when it starts it.
+`all` leaves out the experimental frameworks, which are built on pre-release Temporal integrations (none today).
+`--experimental` on its own starts just them, and `--experimental all` adds them to all; naming one also starts it.
+Each starts with a warning that it's experimental.
+
+`all` includes the Microsoft Agent Framework one, `agent_framework_dotnet`, which needs the .NET 10 SDK, as
+`spring_ai` needs a JDK: the script checks for each before it starts anything.
 
 Start Temporal (for a local demo, `temporal server start-dev`) and Redis first: the script checks that it can reach
 them, and that ports 8000 (API) and 3000 (web UI) are free, before it starts anything. Then it runs each framework's

@@ -100,7 +100,7 @@ chaos switches in Redis (`DEMO_DATA_STORE=redis`).
 
 Frameworks: `openai_agents`, `pyai`, `strands_agents`, `google_adk`, `pure`, `langgraph_agents` (Python);
 `vercel_ai`, `google_adk_ts`, `strands_agents_ts`, `openai_agents_ts` (TypeScript); `google_adk_go` (Go); `spring_ai`
-(Java). Not hosted yet: the experimental `agent_framework_dotnet`, and the Java open-account worker (every framework
+(Java). Not hosted yet: `agent_framework_dotnet`, and the Java open-account worker (every framework
 runs its own open-account workflow).
 
 ## Phase 2
@@ -115,7 +115,7 @@ runs its own open-account workflow).
   variables.
 - **Crashable workspaces**, letting visitors kill workers. The "Slow account-opening steps" switch's description
   still suggests killing a worker mid-way, which visitors can't do until then.
-- **The experimental .NET framework** and the Java open-account worker.
+- **The .NET framework** (`agent_framework_dotnet`) and the Java open-account worker.
 
 ## Open questions
 

@@ -1,4 +1,4 @@
-# Microsoft Agent Framework (.NET): Temporal version — experimental
+# Microsoft Agent Framework (.NET): Temporal version
 
 In this version the agents run inside a Temporal workflow, so every model call and every tool call is durable. A turn
 interrupted by an outage or a worker crash resumes where it stopped, and nothing the customer said is lost or asked
@@ -7,8 +7,8 @@ again. Opening an account starts a child workflow with KYC, a compliance officer
 The agents are built with [Microsoft Agent Framework](https://github.com/microsoft/agent-framework)
 (`Microsoft.Agents.AI`) and run with Temporal's
 [Microsoft Agent Framework integration](https://docs.temporal.io/develop/dotnet/integrations/microsoft-agent-framework)
-(`Temporalio.Extensions.MicrosoftAgentFramework`), a **pre-release** (0.0.1), which is why this framework is
-experimental: `startdemo.sh all` and the API's `all` leave it out. Install the .NET 10 SDK and set up your OpenAI key as
+(`Temporalio.Extensions.MicrosoftAgentFramework` 0.1.0), which is in **Public Preview**: it may change before General
+Availability, but breaking changes are kept to a minimum. Install the .NET 10 SDK and set up your OpenAI key as
 described in the [framework's README](../README.md).
 
 ![Web UI](../../../../docs/images/agent_framework_dotnet/ux-waiting-compliance-review.png)
@@ -103,8 +103,8 @@ prints the claim-check state, the task queues and the model at startup.
 ./src/python/api/startlocalapi.sh agent_framework_dotnet
 ```
 
-The argument is the AI framework the API serves; `all` leaves this experimental framework out, so name it (for example
-`./startlocalapi.sh strands_agents,agent_framework_dotnet`). See the [API README](../../../python/api/README.md) for its
+The argument is the AI framework the API serves; name several separated by commas (for example
+`./startlocalapi.sh strands_agents,agent_framework_dotnet`), or `all`. See the [API README](../../../python/api/README.md) for its
 endpoints.
 
 ### Start the web UI
@@ -117,8 +117,8 @@ Open http://localhost:3000. **Start chat** starts a chat workflow with the ID
 `maf-temporal-agent-session-<session>-chat-<random>`. For example: "Who are my beneficiaries?", "123", "What investments
 do I have?", then "Open Vacation with $13,000" and "Yes" when the agent shows your details.
 
-`scripts/startdemo.sh --experimental` (or `scripts/startdemo.sh agent_framework_dotnet`) starts the worker, the API
-and the web UI in one terminal, and `scripts/startdemo.sh --experimental all` runs it with every other framework.
+`scripts/startdemo.sh agent_framework_dotnet` starts the worker, the API and the web UI in one terminal, and
+`scripts/startdemo.sh all` runs it with every other framework.
 
 ### Approve compliance
 

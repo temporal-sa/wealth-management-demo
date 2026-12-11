@@ -443,8 +443,8 @@ async def test_with_several_frameworks_the_override_settings_are_ignored(tempora
         (TASK_QUEUE, "oai-temporal-agent-"), ("PYAI-Supervisor", "pyai-temporal-agent-")]
 
 
-STABLE_FRAMEWORKS = ("openai_agents", "pyai", "strands_agents", "google_adk", "pure", "langgraph_agents", "vercel_ai", "google_adk_ts", "google_adk_go", "spring_ai", "strands_agents_ts", "openai_agents_ts")
-EXPERIMENTAL_FRAMEWORKS = ("agent_framework_dotnet",)
+STABLE_FRAMEWORKS = ("openai_agents", "pyai", "strands_agents", "google_adk", "pure", "langgraph_agents", "vercel_ai", "google_adk_ts", "google_adk_go", "spring_ai", "strands_agents_ts", "openai_agents_ts", "agent_framework_dotnet")
+EXPERIMENTAL_FRAMEWORKS = ()
 EVERY_FRAMEWORK = STABLE_FRAMEWORKS + EXPERIMENTAL_FRAMEWORKS
 
 
@@ -481,10 +481,18 @@ def test_all_leaves_out_the_experimental_frameworks_unless_asked():
     assert names("all") == list(STABLE_FRAMEWORKS)
     assert names("all", experimental=True) == list(EVERY_FRAMEWORK)
     assert names("agent_framework_dotnet") == ["agent_framework_dotnet"]
+    assert "agent_framework_dotnet" in names("all")
     assert names("experimental") == list(EXPERIMENTAL_FRAMEWORKS)
     assert names(" Experimental ") == list(EXPERIMENTAL_FRAMEWORKS)
     listed = valid_frameworks().splitlines()
     assert [line.split()[0] for line in listed if line.endswith("experimental: not in all")] == list(EXPERIMENTAL_FRAMEWORKS)
+
+
+def test_the_start_scripts_check_says_when_no_framework_is_experimental():
+    result = subprocess.run([sys.executable, "-m", "api.frameworks", "startdemo.sh", "experimental"],
+                            capture_output=True, text=True, cwd=Path(__file__).parents[2])
+    assert result.returncode == 2
+    assert result.stderr.startswith("No AI framework is experimental today.")
 
 
 @pytest.mark.parametrize("args", [[], [""], ["nope"], ["pyai,nope"], [","]])
@@ -497,7 +505,7 @@ def test_the_start_scripts_check_stops_without_a_known_framework_and_lists_every
     assert all(f"  {name} " in result.stderr for name in EVERY_FRAMEWORK)
 
 
-@pytest.mark.parametrize("name", [*EVERY_FRAMEWORK, "all", "experimental", "strands_agents,vercel_ai,google_adk_go"])
+@pytest.mark.parametrize("name", [*EVERY_FRAMEWORK, "all", "strands_agents,vercel_ai,google_adk_go"])
 def test_the_start_scripts_check_accepts_every_framework_several_or_all(name):
     result = subprocess.run([sys.executable, "-m", "api.frameworks", "startlocalapi.sh", name],
                             capture_output=True, text=True, cwd=Path(__file__).parents[2])
