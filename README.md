@@ -1,6 +1,6 @@
 # Wealth Management Agent Demo
 
-A multi-agent banking chat that shows what Temporal adds to an agent framework, built with thirteen frameworks in five languages (one of them experimental). Each framework has a standalone version (the framework alone) and a Temporal version (every model and tool call durable).
+A multi-agent banking chat that shows what Temporal adds to an agent framework, built with thirteen frameworks in five languages. Each framework has a standalone version (the framework alone) and a Temporal version (every model and tool call durable).
 
 ## Layout
 
@@ -43,7 +43,7 @@ src/<language>/
 | [OpenAI Agents SDK](src/typescript/openai_agents/README.md) | TypeScript | `src/typescript/openai_agents` |
 | [Google ADK](src/go/google_adk/README.md) | Go | `src/go/google_adk` |
 | [Spring AI](src/java/spring_ai/README.md) | Java | `src/java/spring_ai` |
-| [Microsoft Agent Framework](src/dotnet/agent_framework/README.md) (experimental) | .NET (C#) | `src/dotnet/agent_framework` |
+| [Microsoft Agent Framework](src/dotnet/agent_framework/README.md) | .NET (C#) | `src/dotnet/agent_framework` |
 
 ## Adding an integration
 
@@ -109,7 +109,7 @@ run on `<queue>-open-account`.
 | Google ADK (TypeScript) | `google_adk_ts` | `ADK-TS-Supervisor` |
 | Strands Agents (TypeScript) | `strands_agents_ts` | `Strands-TS-Supervisor` |
 | OpenAI Agents SDK (TypeScript) | `openai_agents_ts` | `OAI-TS-Supervisor` |
-| Microsoft Agent Framework (.NET), experimental | `agent_framework_dotnet` | `MAF-Supervisor` |
+| Microsoft Agent Framework (.NET) | `agent_framework_dotnet` | `MAF-Supervisor` |
 | Google ADK (Go) | `google_adk_go` | `ADK-Go-Supervisor` |
 | Spring AI (Java) | `spring_ai` | `SpringAI-Supervisor` |
 
@@ -203,7 +203,7 @@ docker compose -f docker-compose.yml -f docker-compose.cloud.yml --profile all u
 With an API key, the namespace's own endpoint (`<namespace>.<account>.tmprl.cloud:7233`) works when the namespace uses API keys only; when
 it allows both mTLS and API keys, use your region's endpoint (`<region>.<cloud>.api.temporal.io:7233`).
 
-The experimental .NET framework and the Java open-account worker have no image yet.
+The .NET framework and the Java open-account worker have no image yet.
 
 ## Open decisions before migrating code
 

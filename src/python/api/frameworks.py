@@ -8,7 +8,7 @@ list every framework. The web application lists every framework the API serves i
 
 An experimental framework, one built on a pre-release integration, is left out of all: name it to serve it
 (startdemo.sh --experimental adds it to all). Naming it works without any flag, and "experimental" names every
-experimental framework (what startdemo.sh --experimental starts on its own).
+experimental framework (what startdemo.sh --experimental starts on its own). None is experimental today.
 
 With one framework, TEMPORAL_TASK_QUEUE and CHAT_WORKFLOW_ID_PREFIX override its values. With several, they would
 give every framework the same queue and prefix, so they are ignored (the API says so when it starts).
@@ -46,7 +46,7 @@ FRAMEWORKS = {
         Framework("strands_agents_ts", "Strands Agents (TypeScript)", "TypeScript", "Strands Agents", "Strands-TS-Supervisor", "strands-ts-temporal-agent-"),
         Framework("openai_agents_ts", "OpenAI Agents SDK (TypeScript)", "TypeScript", "OpenAI Agents SDK", "OAI-TS-Supervisor", "oai-ts-temporal-agent-"),
         Framework("agent_framework_dotnet", "Microsoft Agent Framework (.NET)", ".NET", "Agent Framework", "MAF-Supervisor",
-                  "maf-temporal-agent-", experimental=True),
+                  "maf-temporal-agent-"),
     ]
 }
 
@@ -76,6 +76,8 @@ def names(value: str, experimental: bool = False) -> list[str]:
 def problem(value: str) -> str | None:
     """Why ``value`` doesn't name frameworks, or None if it does."""
     if not names(value):
+        if value.strip().lower() == EXPERIMENTAL:
+            return "No AI framework is experimental today."
         return "No AI framework given."
     unknown = [name for name in names(value) if name not in FRAMEWORKS]
     if unknown:

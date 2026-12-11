@@ -78,7 +78,7 @@ this machine.
 | [Google ADK (TypeScript)](../../typescript/google_adk/durable/README.md) | `./startlocalapi.sh google_adk_ts` | `ADK-TS-Supervisor` | `adk-ts-temporal-agent-session-<session>-chat-<random>` |
 | [Strands Agents (TypeScript)](../../typescript/strands_agents/durable/README.md) | `./startlocalapi.sh strands_agents_ts` | `Strands-TS-Supervisor` | `strands-ts-temporal-agent-session-<session>-chat-<random>` |
 | [OpenAI Agents SDK (TypeScript)](../../typescript/openai_agents/durable/README.md) | `./startlocalapi.sh openai_agents_ts` | `OAI-TS-Supervisor` | `oai-ts-temporal-agent-session-<session>-chat-<random>` |
-| [Microsoft Agent Framework (.NET)](../../dotnet/agent_framework/docs/temporal.md), experimental: not in `all` | `./startlocalapi.sh agent_framework_dotnet` | `MAF-Supervisor` | `maf-temporal-agent-session-<session>-chat-<random>` |
+| [Microsoft Agent Framework (.NET)](../../dotnet/agent_framework/docs/temporal.md) | `./startlocalapi.sh agent_framework_dotnet` | `MAF-Supervisor` | `maf-temporal-agent-session-<session>-chat-<random>` |
 | [Google ADK (Go)](../../go/google_adk/docs/temporal.md) | `./startlocalapi.sh google_adk_go` | `ADK-Go-Supervisor` | `adk-go-temporal-agent-session-<session>-chat-<random>` |
 | [Spring AI (Java)](../../java/spring_ai/docs/temporal.md) | `./startlocalapi.sh spring_ai` | `SpringAI-Supervisor` | `springai-temporal-agent-session-<session>-chat-<random>` |
 
