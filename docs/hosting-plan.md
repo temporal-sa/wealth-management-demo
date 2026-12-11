@@ -10,7 +10,7 @@ is still to do.
 
 | Cluster | URL | Platform file |
 | --- | --- | --- |
-| test | https://wealth.test.tmprl-demo.cloud | `projects/test/demo/wealth-management.yaml` (temporal-sa/temporal-fieldkit-platform#183) |
+| test | https://wealth.test.tmprl-demo.cloud | `projects/test/demo/wealth-management.yaml` (temporal-sa/temporal-fieldkit-platform#183; removed when test's demos were scaled back, re-added with .NET in temporal-sa/temporal-fieldkit-platform#353) |
 | live | https://wealth.tmprl-demo.cloud | `projects/live/demo/wealth-management.yaml` (temporal-sa/temporal-fieldkit-platform#190) |
 
 All 12 frameworks of phase 1 run there, checked through every framework: chats, account openings through KYC and
@@ -18,8 +18,8 @@ approval, the chaos switches, and the model and build display.
 
 **The .NET framework** (`agent_framework_dotnet`, on the Temporal Microsoft Agent Framework integration's Public
 Preview) is the 13th: its image (`docker/dotnet.Dockerfile`), build and worker are in this repository's copy of the
-DemoProject, and it reaches test and live with the same change to the platform's files, test first. Until then the
-hosted copies don't list it.
+DemoProject. Test's file has them (temporal-sa/temporal-fieldkit-platform#353); live's doesn't yet, so live lists
+12 frameworks until the same change reaches `projects/live/demo/wealth-management.yaml`.
 
 **How a change reaches them.** Both copies build from this repository's `main`. The platform resolves `main` to a
 commit on each reconcile, so a merge here rebuilds the images and rolls the workers on test and on live, with no
