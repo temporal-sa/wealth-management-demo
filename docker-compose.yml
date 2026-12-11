@@ -3,7 +3,7 @@
 # app) at http://localhost:8000, and one worker per framework.
 #
 #   Put the model keys in a gitignored .env next to this file (compose reads it for every command):
-#     OPENAI_API_KEY=...      openai_agents, pyai, openai_agents_ts
+#     OPENAI_API_KEY=...      openai_agents, pyai, openai_agents_ts, agent_framework_dotnet
 #     GEMINI_API_KEY=...      strands_agents, google_adk, langgraph_agents, vercel_ai, google_adk_ts,
 #                             strands_agents_ts, google_adk_go, spring_ai
 #     ANTHROPIC_API_KEY=...   pure (or set LLM_MODEL to another provider's model and its key)
@@ -46,7 +46,7 @@ services:
     build: { context: ., dockerfile: docker/web.Dockerfile }
     environment:
       <<: *temporal-env
-      AI_FRAMEWORK: ${AI_FRAMEWORK:-openai_agents,pyai,strands_agents,google_adk,pure,langgraph_agents,vercel_ai,google_adk_ts,strands_agents_ts,openai_agents_ts,google_adk_go,spring_ai}
+      AI_FRAMEWORK: ${AI_FRAMEWORK:-openai_agents,pyai,strands_agents,google_adk,pure,langgraph_agents,vercel_ai,google_adk_ts,strands_agents_ts,openai_agents_ts,google_adk_go,spring_ai,agent_framework_dotnet}
       DEMO_HOSTED: ${DEMO_HOSTED:-true}
       # The build shown at the bottom of the sidebar (the hosted demo sets the platform's rollout version)
       DEMO_BUILD: ${DEMO_BUILD:-}
@@ -124,7 +124,7 @@ services:
     command: ["npm", "run", "--silent", "--workspace", "openai_agents", "temporal:worker"]
     environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}", OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4o}" }
 
-  # ---- Go and Java
+  # ---- Go, Java and .NET
   google_adk_go:
     <<: *worker
     profiles: [all, google_adk_go]
@@ -135,3 +135,8 @@ services:
     profiles: [all, spring_ai]
     build: { context: ., dockerfile: docker/spring-ai.Dockerfile }
     environment: { <<: *temporal-env, GEMINI_API_KEY: "${GEMINI_API_KEY:-}", GEMINI_MODEL: "${GEMINI_MODEL:-gemini-3.8-flash}" }
+  agent_framework_dotnet:
+    <<: *worker
+    profiles: [all, agent_framework_dotnet]
+    build: { context: ., dockerfile: docker/dotnet.Dockerfile }
+    environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}", OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4o}" }

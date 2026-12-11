@@ -14,10 +14,10 @@ metadata:
     registry.tmprl-demo.cloud/operator: v2
 spec:
   registry:
-    title: "Wealth Management Agents — twelve agent frameworks"
+    title: "Wealth Management Agents — thirteen agent frameworks"
     summary: >-
-      The same multi-agent banking chat built with twelve agent frameworks in Python, TypeScript, Go and Java on
-      Temporal. Model and tool calls are Activities; account opening is a child Workflow saga with KYC and human
+      The same multi-agent banking chat built with thirteen agent frameworks in Python, TypeScript, Go, Java and .NET
+      on Temporal. Model and tool calls are Activities; account opening is a child Workflow saga with KYC and human
       approval. Switch frameworks in the sidebar and inject outages, rate limits and saga failures.
     tags:
     - AI Agents
@@ -30,6 +30,7 @@ spec:
     - TypeScript
     - Go
     - Java
+    - .NET
     aiSdks:
     - OpenAI Agents SDK
     - Pydantic AI
@@ -39,6 +40,7 @@ spec:
     - LiteLLM
     - Vercel AI SDK
     - Spring AI
+    - Microsoft Agent Framework
   source:
     repo: https://github.com/temporal-sa/wealth-management-demo
     branch: main
@@ -86,6 +88,10 @@ spec:
       context: .
       strategy: dockerfile
       dockerfile: docker/spring-ai.Dockerfile
+    dotnet:
+      context: .
+      strategy: dockerfile
+      dockerfile: docker/dotnet.Dockerfile
   secrets:
     openai:
       shared: openai
@@ -109,7 +115,7 @@ spec:
         servicePort: 80
       env:
       - name: AI_FRAMEWORK
-        value: openai_agents,pyai,strands_agents,google_adk,pure,langgraph_agents,vercel_ai,google_adk_ts,strands_agents_ts,openai_agents_ts,google_adk_go,spring_ai
+        value: openai_agents,pyai,strands_agents,google_adk,pure,langgraph_agents,vercel_ai,google_adk_ts,strands_agents_ts,openai_agents_ts,google_adk_go,spring_ai,agent_framework_dotnet
       - name: DEMO_HOSTED
         value: 'true'
       # Shown at the bottom of the sidebar: changes with every new build
@@ -217,7 +223,7 @@ spec:
       resources:
         requests: {cpu: 100m, memory: 512Mi}
         limits: {memory: 1Gi}
-    # ---- Go and Java workers
+    # ---- Go, Java and .NET workers
     worker-google-adk-go:
       build: go
       worker: true
@@ -235,6 +241,15 @@ spec:
       - {name: DEMO_DATA_STORE, value: redis}
       resources:
         requests: {cpu: 100m, memory: 512Mi}
+        limits: {memory: 1Gi}
+    worker-agent-framework-dotnet:
+      build: dotnet
+      worker: true
+      secrets: [openai]
+      env:
+      - {name: DEMO_DATA_STORE, value: redis}
+      resources:
+        requests: {cpu: 100m, memory: 256Mi}
         limits: {memory: 1Gi}
   ingress:
     subdomain: wealth

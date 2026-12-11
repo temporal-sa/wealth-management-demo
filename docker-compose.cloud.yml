@@ -31,3 +31,4 @@ services:
   openai_agents_ts: *cloud
   google_adk_go: *cloud
   spring_ai: *cloud
+  agent_framework_dotnet: *cloud

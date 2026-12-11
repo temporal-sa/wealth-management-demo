@@ -1,7 +1,7 @@
 # Hosting on the Temporal FieldKit platform
 
 The demo runs as one hosted, shared demo on the Temporal FieldKit platform (`temporal-sa/temporal-fieldkit-platform`):
-the 12 stable frameworks in one web app, on Temporal Cloud, behind Temporal sign-in. Phase 1 (below) is done; phase 2
+every framework in one web app, on Temporal Cloud, behind Temporal sign-in. Phase 1 (below) is done; phase 2
 is still to do.
 
 ## Status
@@ -13,8 +13,13 @@ is still to do.
 | test | https://wealth.test.tmprl-demo.cloud | `projects/test/demo/wealth-management.yaml` (temporal-sa/temporal-fieldkit-platform#183) |
 | live | https://wealth.tmprl-demo.cloud | `projects/live/demo/wealth-management.yaml` (temporal-sa/temporal-fieldkit-platform#190) |
 
-All 12 frameworks run there, checked through every framework: chats, account openings through KYC and approval, the
-chaos switches, and the model and build display.
+All 12 frameworks of phase 1 run there, checked through every framework: chats, account openings through KYC and
+approval, the chaos switches, and the model and build display.
+
+**The .NET framework** (`agent_framework_dotnet`, on the Temporal Microsoft Agent Framework integration's Public
+Preview) is the 13th: its image (`docker/dotnet.Dockerfile`), build and worker are in this repository's copy of the
+DemoProject, and it reaches test and live with the same change to the platform's files, test first. Until then the
+hosted copies don't list it.
 
 **How a change reaches them.** Both copies build from this repository's `main`. The platform resolves `main` to a
 commit on each reconcile, so a merge here rebuilds the images and rolls the workers on test and on live, with no
@@ -33,7 +38,7 @@ platform repo's `operator/`).
 In this repository:
 
 - **The images**: ten Dockerfiles in `docker/` (web, six Python workers, one TypeScript image for four workers, Go,
-  Spring AI) and a root `.dockerignore`. Every container is configured through the environment alone.
+  Spring AI; .NET's came later) and a root `.dockerignore`. Every container is configured through the environment alone.
 - **The API** serves the built web app at `/` (`WEB_APP_DIR`) and answers `GET /api/health` (the platform's smoke
   check). With `DEMO_HOSTED=true` it leaves out the "Bug in workflow code" switch, which a visitor couldn't finish,
   and the chaos panel shows only the demo scenarios whose switches the API offers.
@@ -100,8 +105,8 @@ chaos switches in Redis (`DEMO_DATA_STORE=redis`).
 
 Frameworks: `openai_agents`, `pyai`, `strands_agents`, `google_adk`, `pure`, `langgraph_agents` (Python);
 `vercel_ai`, `google_adk_ts`, `strands_agents_ts`, `openai_agents_ts` (TypeScript); `google_adk_go` (Go); `spring_ai`
-(Java). Not hosted yet: `agent_framework_dotnet`, and the Java open-account worker (every framework
-runs its own open-account workflow).
+(Java); `agent_framework_dotnet` (.NET). Not hosted: the Java open-account worker (every framework runs its own
+open-account workflow).
 
 ## Phase 2
 
@@ -115,7 +120,7 @@ runs its own open-account workflow).
   variables.
 - **Crashable workspaces**, letting visitors kill workers. The "Slow account-opening steps" switch's description
   still suggests killing a worker mid-way, which visitors can't do until then.
-- **The .NET framework** (`agent_framework_dotnet`) and the Java open-account worker.
+- **The Java open-account worker.**
 
 ## Open questions
 
