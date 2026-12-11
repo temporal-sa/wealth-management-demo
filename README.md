@@ -179,7 +179,7 @@ docker compose --profile all up --build
 docker compose --profile strands_agents --profile vercel_ai up --build
 ```
 
-The web app lists all twelve stable frameworks (set `AI_FRAMEWORK` to change that) and marks those whose worker isn't
+The web app lists all thirteen frameworks (set `AI_FRAMEWORK` to change that) and marks those whose worker isn't
 running. The Temporal UI is at http://localhost:8233; if a local Temporal already uses 7233 or 8233, move the dev
 server with `TEMPORAL_PORT=17233 TEMPORAL_UI_PORT=18233`. `docker compose --profile all down` stops everything.
 
