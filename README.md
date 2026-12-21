@@ -169,6 +169,9 @@ GEMINI_API_KEY=...
 ANTHROPIC_API_KEY=...
 ```
 
+To change a model, add its setting there too: `OPENAI_MODEL` for the four OpenAI frameworks (default `gpt-5.6-sol`),
+`GEMINI_MODEL` for the Gemini ones and `LLM_MODEL` for Pure Python.
+
 Then start every framework, or a few by their names (each worker has a Compose profile named after its framework):
 
 ```bash
