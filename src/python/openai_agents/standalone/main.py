@@ -17,6 +17,7 @@ from agents import (
 )
 
 from common.account_context import ClientContext
+from common.openai_model import openai_model
 from prompts.agent_constants import BENE_AGENT_NAME, BENE_HANDOFF, BENE_INSTRUCTIONS, INVEST_AGENT_NAME, INVEST_HANDOFF, \
     INVEST_INSTRUCTIONS, SUPERVISOR_AGENT_NAME, SUPERVISOR_HANDOFF, SUPERVISOR_INSTRUCTIONS
 from common.beneficiaries_manager import BeneficiariesManager
@@ -103,8 +104,12 @@ async def close_investment(context: RunContextWrapper[ClientContext], client_id:
 
 ### Agents
 
+# Every agent uses the same OpenAI model: OPENAI_MODEL, or the default (common/openai_model.py)
+MODEL = openai_model()
+
 beneficiary_agent = Agent[ClientContext](
     name=BENE_AGENT_NAME,
+    model=MODEL,
     handoff_description=BENE_HANDOFF,
     instructions=BENE_INSTRUCTIONS,
     tools=[list_beneficiaries, add_beneficiaries, delete_beneficiaries],
@@ -112,6 +117,7 @@ beneficiary_agent = Agent[ClientContext](
 
 investment_agent = Agent[ClientContext](
     name=INVEST_AGENT_NAME,
+    model=MODEL,
     handoff_description=INVEST_HANDOFF,
     instructions=INVEST_INSTRUCTIONS,
     tools=[list_investments, open_investment, close_investment],
@@ -119,6 +125,7 @@ investment_agent = Agent[ClientContext](
 
 supervisor_agent = Agent[ClientContext](
     name=SUPERVISOR_AGENT_NAME,
+    model=MODEL,
     handoff_description=SUPERVISOR_HANDOFF,
     instructions=SUPERVISOR_INSTRUCTIONS,
     handoffs=[

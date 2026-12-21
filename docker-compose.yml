@@ -4,8 +4,10 @@
 #
 #   Put the model keys in a gitignored .env next to this file (compose reads it for every command):
 #     OPENAI_API_KEY=...      openai_agents, pyai, openai_agents_ts, agent_framework_dotnet
+#     OPENAI_MODEL=...        optional, for those four (a bare OpenAI model name; default gpt-5.6-sol)
 #     GEMINI_API_KEY=...      strands_agents, google_adk, langgraph_agents, vercel_ai, google_adk_ts,
 #                             strands_agents_ts, google_adk_go, spring_ai
+#     GEMINI_MODEL=...        optional, for those eight (default gemini-3.8-flash)
 #     ANTHROPIC_API_KEY=...   pure (or set LLM_MODEL to another provider's model and its key)
 #
 #   docker compose --profile all up --build                               every framework
@@ -62,12 +64,12 @@ services:
     <<: *worker
     profiles: [all, openai_agents]
     build: { context: ., dockerfile: docker/python-openai-agents.Dockerfile }
-    environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}" }
+    environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}", OPENAI_MODEL: "${OPENAI_MODEL:-}" }
   pyai:
     <<: *worker
     profiles: [all, pyai]
     build: { context: ., dockerfile: docker/python-pyai.Dockerfile }
-    environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}" }
+    environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}", OPENAI_MODEL: "${OPENAI_MODEL:-}" }
   strands_agents:
     <<: *worker
     profiles: [all, strands_agents]
@@ -122,7 +124,7 @@ services:
     build: { context: ., dockerfile: docker/typescript.Dockerfile }
     image: wealth-management-typescript
     command: ["npm", "run", "--silent", "--workspace", "openai_agents", "temporal:worker"]
-    environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}", OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4o}" }
+    environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}", OPENAI_MODEL: "${OPENAI_MODEL:-}" }
 
   # ---- Go, Java and .NET
   google_adk_go:
@@ -139,4 +141,4 @@ services:
     <<: *worker
     profiles: [all, agent_framework_dotnet]
     build: { context: ., dockerfile: docker/dotnet.Dockerfile }
-    environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}", OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4o}" }
+    environment: { <<: *temporal-env, OPENAI_API_KEY: "${OPENAI_API_KEY:-}", OPENAI_MODEL: "${OPENAI_MODEL:-}" }

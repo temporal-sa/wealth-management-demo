@@ -247,7 +247,7 @@ async def test_tool_down_raises_a_retryable_error(chaos_flags):
 
 
 def _model() -> model_config.ChaosAwareOpenAIModel:
-    return model_config.ChaosAwareOpenAIModel(model="gpt-4o", openai_client=AsyncOpenAI(api_key="test"))
+    return model_config.ChaosAwareOpenAIModel(model="gpt-5.6-sol", openai_client=AsyncOpenAI(api_key="test"))
 
 
 async def test_llm_down_raises_a_retryable_error(chaos_flags):

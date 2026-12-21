@@ -306,7 +306,7 @@ certificate and key or an API key. Redis still runs locally. Then use the cloud 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | none | The worker's model activity and the standalone chat. Set in `scripts/setoaikey.sh` |
-| `OPENAI_MODEL` | `gpt-4o` | The OpenAI model every agent uses |
+| `OPENAI_MODEL` | `gpt-5.6-sol` | The OpenAI model every agent uses |
 | `TEMPORAL_ADDRESS` | `localhost:7233` | Every Temporal client and worker |
 | `TEMPORAL_NAMESPACE` | `default` | Every Temporal client and worker |
 | `TEMPORAL_TLS_CLIENT_CERT_PATH`, `TEMPORAL_TLS_CLIENT_KEY_PATH` | none | mTLS, for Temporal Cloud. Set in `scripts/setcloudenv.sh` |

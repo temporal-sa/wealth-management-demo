@@ -12,7 +12,7 @@ from openai import AsyncOpenAI
 from pydantic_ai.exceptions import ModelHTTPError
 from pydantic_ai.messages import ModelResponse
 from pydantic_ai.models import Model, cached_async_http_client
-from pydantic_ai.models.openai import OpenAIChatModel
+from pydantic_ai.models.openai import OpenAIChatModel, OpenAIChatModelSettings
 from pydantic_ai.models.wrapper import WrapperModel
 from pydantic_ai.providers.openai import OpenAIProvider
 from temporalio.exceptions import ApplicationError
@@ -63,7 +63,10 @@ def agent_model(model_name: str) -> Model | str:
     if provider_name != "openai":
         return model_name
     openai_client = AsyncOpenAI(max_retries=0, http_client=cached_async_http_client(provider="openai"))
-    return OpenAIChatModel(name, provider=OpenAIProvider(openai_client=openai_client))
+    # Reasoning off: on the Chat Completions API, OpenAI's reasoning models (gpt-5.6-sol, gpt-6-luna) refuse function
+    # tools unless reasoning_effort is "none", and every agent here uses tools.
+    return OpenAIChatModel(name, provider=OpenAIProvider(openai_client=openai_client),
+                           settings=OpenAIChatModelSettings(openai_reasoning_effort="none"))
 
 
 class ChaosAwareModel(WrapperModel):

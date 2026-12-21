@@ -91,12 +91,12 @@ public sealed record WorkerConfig(
     [property: JsonPropertyName("llm_task_queue")] string LlmTaskQueue,
     [property: JsonPropertyName("model")] string Model)
 {
-    /** The default OpenAI model, as in the OpenAI Agents frameworks. Override it with OPENAI_MODEL. */
-    public const string DefaultModel = "gpt-4o";
+    /** The default OpenAI model, as in the OpenAI Agents frameworks (Common.OpenAiModel). Override it with OPENAI_MODEL. */
+    public const string DefaultModel = Common.OpenAiModel.Default;
 
     public static WorkerConfig FromEnvironment() => new(
         Common.TaskQueues.Chat(),
         Common.TaskQueues.OpenAccount(),
         Common.TaskQueues.Llm(),
-        Common.Env.Get("OPENAI_MODEL", DefaultModel));
+        Common.OpenAiModel.FromEnvironment());
 }

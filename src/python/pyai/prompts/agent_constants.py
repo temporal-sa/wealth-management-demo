@@ -1,6 +1,14 @@
-# requires you to set the OPENAI_API_KEY environment variable
-AGENT_MODEL = 'openai:gpt-4o'
-#AGENT_MODEL = 'anthropic:claude-3-7-sonnet-latest'
+from common.openai_model import openai_model
+
+
+def pydantic_ai_model_name(model: str) -> str:
+    """Pydantic AI's name for an OpenAI model: OPENAI_MODEL is a bare name (gpt-5.6-sol), and Pydantic AI wants
+    openai:gpt-5.6-sol. A name that already has the prefix is kept as it is."""
+    return model if model.startswith("openai:") else f"openai:{model}"
+
+
+# The model every agent uses, which needs OPENAI_API_KEY: OPENAI_MODEL, or the default (common/openai_model.py)
+AGENT_MODEL = pydantic_ai_model_name(openai_model())
 
 RECOMMENDED_PROMPT_PREFIX = "# System context\nYou are part of a multi-agent system called the Pydantic AI Framework, designed to make agent coordination and execution easy. Agents uses two primary abstraction: **Agents** and **Tools**. An agent encompasses instructions and tools that can either provide additional functionality or hand off a conversation to another agent when appropriate. Transfers between agents are handled seamlessly in the background; do not mention or draw attention to these transfers in your conversation with the user.\n"
 

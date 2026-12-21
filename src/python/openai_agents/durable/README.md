@@ -349,6 +349,7 @@ environment configuration.
 | Variable | Default | Purpose |
 |---|---|---|
 | `OPENAI_API_KEY` | none | OpenAI API key (`scripts/setoaikey.sh`) |
+| `OPENAI_MODEL` | `gpt-5.6-sol` | The OpenAI model every agent uses, a bare model name (`scripts/setoaikey.sh` can set it). Calls go to the Chat Completions API with reasoning off (`reasoning_effort` `none`), which OpenAI's reasoning models need there for tool calls |
 | `TEMPORAL_ADDRESS` | `127.0.0.1:7233` | Temporal service address |
 | `TEMPORAL_NAMESPACE` | `default` | Temporal namespace |
 | `TEMPORAL_TLS_CLIENT_CERT_PATH`, `TEMPORAL_TLS_CLIENT_KEY_PATH` | none | mTLS certificate and key for Temporal Cloud (`scripts/setcloudenv.sh`) |

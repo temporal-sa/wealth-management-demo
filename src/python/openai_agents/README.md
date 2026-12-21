@@ -65,6 +65,10 @@ It should look something like this:
 export OPENAI_API_KEY=sk-proj-....
 ```
 
+The model is `gpt-5.6-sol` by default, as in the other OpenAI frameworks. To use another OpenAI model, set `OPENAI_MODEL`
+(in `scripts/setoaikey.sh`, for example `export OPENAI_MODEL=gpt-6-luna`). Every agent uses the same model. Calls go to
+OpenAI's Chat Completions API with reasoning off, because there OpenAI's reasoning models refuse function tools otherwise.
+
 ## Getting Started
 
 * The OpenAI Agents SDK version of this example is located [here](standalone/README.md).

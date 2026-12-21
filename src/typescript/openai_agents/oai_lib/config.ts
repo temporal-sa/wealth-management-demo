@@ -7,7 +7,7 @@ import { redisAddress } from '../../common/redis-config';
 import { openAccountTaskQueue } from '../../common/task-queues';
 
 /** The default OpenAI model, as in the Python OpenAI Agents framework. Override it with OPENAI_MODEL. */
-export const DEFAULT_OPENAI_MODEL = 'gpt-4o';
+export const DEFAULT_OPENAI_MODEL = 'gpt-5.6-sol';
 
 /**
  * The chat workflow's task queue when TEMPORAL_TASK_QUEUE is not set: this framework's own, so its worker
@@ -32,7 +32,7 @@ export function loadWorkerConfig(env: NodeJS.ProcessEnv = process.env): WorkerCo
     task_queue: taskQueue,
     open_account_task_queue: openAccountTaskQueue(taskQueue, env.TEMPORAL_TASK_QUEUE_OPEN_ACCOUNT),
     llm_task_queue: env.TEMPORAL_TASK_QUEUE_LLM || `${taskQueue}-llm`,
-    model: env.OPENAI_MODEL || DEFAULT_OPENAI_MODEL,
+    model: env.OPENAI_MODEL?.trim() || DEFAULT_OPENAI_MODEL,
   };
 }
 

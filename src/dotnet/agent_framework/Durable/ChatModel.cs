@@ -31,7 +31,7 @@ public static class ChatModel
         var apiKey = Env.Get("OPENAI_API_KEY");
         if (apiKey == "") throw new InvalidOperationException("OPENAI_API_KEY is not set (see scripts/setoaikey.example)");
         var options = new OpenAIClientOptions { RetryPolicy = new ClientRetryPolicy(maxRetries: 0) };
-        return new OpenAIClient(new ApiKeyCredential(apiKey), options).GetChatClient(model).AsIChatClient();
+        return new ReasoningOffChatClient(new OpenAIClient(new ApiKeyCredential(apiKey), options).GetChatClient(model).AsIChatClient());
     }
 
     /** An OpenAI 429, as the OpenAI client reports one, with a Retry-After header. */

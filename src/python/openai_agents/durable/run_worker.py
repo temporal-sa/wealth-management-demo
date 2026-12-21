@@ -11,6 +11,7 @@ from temporalio import workflow
 from temporalio.client import Client
 from temporalio.worker import Worker
 
+from common.openai_model import openai_model
 from common.worker_info import publish_worker_model
 from common.client_helper import ClientHelper
 from durable.task_queues import DEFAULT_TASK_QUEUE
@@ -46,8 +47,8 @@ openai_client = AsyncOpenAI(
 )
 
 
-# The model the agents use: they name none, so the provider picks this one
-DEFAULT_MODEL = "gpt-4o"
+# The model the agents use: they name none, so the provider picks this one (OPENAI_MODEL, common/openai_model.py)
+DEFAULT_MODEL = openai_model()
 
 
 class CustomModelProvider(ModelProvider):

@@ -89,7 +89,7 @@ async def test_the_history_stays_valid_for_openai_after_several_updates():
     session.message_history.append(ModelRequest(parts=[UserPromptPart("What investments do I have?")],
                                                 instructions="Agent instructions"))
 
-    model = OpenAIChatModel("gpt-4o", provider=OpenAIProvider(api_key="test-key"))
+    model = OpenAIChatModel("gpt-5.6-sol", provider=OpenAIProvider(api_key="test-key"))
     mapped = await model._map_messages(session.message_history, ModelRequestParameters())
     roles = [m["role"] for m in mapped]
     assert roles.index("tool") == roles.index("assistant") + 1, roles

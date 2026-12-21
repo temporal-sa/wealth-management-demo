@@ -31,7 +31,7 @@ Type `end`, `exit` or `quit` to leave. The chat changes the shared files in the 
 Example:
 
 ```
-Using model gpt-4o. Type exit, end or quit to leave.
+Using model gpt-5.6-sol. Type exit, end or quit to leave.
 Welcome to ABC Wealth Management. How can I help you?
 Enter your message: Who are my beneficiaries? My client ID is 123.
   [Handed off from Supervisor Agent to Beneficiary Agent]
