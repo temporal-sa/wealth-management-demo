@@ -6,18 +6,58 @@ namespace WealthManagement.Tests;
 
 public class CommonTests
 {
+#pragma warning disable OPENAI001
+    [Fact]
+    public void EveryCallTurnsReasoningOffUnlessItSetsItsOwn()
+    {
+        static OpenAI.Chat.ChatCompletionOptions Raw(Microsoft.Extensions.AI.ChatOptions options) =>
+            (OpenAI.Chat.ChatCompletionOptions)options.RawRepresentationFactory!(null!)!;
+
+        Assert.Equal(ReasoningOffChatClient.None, Raw(ReasoningOffChatClient.WithReasoningOff(null)).ReasoningEffortLevel);
+
+        var own = new Microsoft.Extensions.AI.ChatOptions
+        {
+            Temperature = 0.2f,
+            RawRepresentationFactory = _ => new OpenAI.Chat.ChatCompletionOptions { ReasoningEffortLevel = OpenAI.Chat.ChatReasoningEffortLevel.Low },
+        };
+        var result = ReasoningOffChatClient.WithReasoningOff(own);
+        Assert.Equal(OpenAI.Chat.ChatReasoningEffortLevel.Low, Raw(result).ReasoningEffortLevel);
+        Assert.Equal(0.2f, result.Temperature);
+    }
+#pragma warning restore OPENAI001
+
+    [Fact]
+    public void TheOpenAiModelIsOpenAiModelOrTheDefault()
+    {
+        var saved = Environment.GetEnvironmentVariable("OPENAI_MODEL");
+        try
+        {
+            Assert.Equal("gpt-5.6-sol", OpenAiModel.Default);
+            Environment.SetEnvironmentVariable("OPENAI_MODEL", null);
+            Assert.Equal("gpt-5.6-sol", OpenAiModel.FromEnvironment());
+            Environment.SetEnvironmentVariable("OPENAI_MODEL", "  ");
+            Assert.Equal("gpt-5.6-sol", OpenAiModel.FromEnvironment());
+            Environment.SetEnvironmentVariable("OPENAI_MODEL", "gpt-6-luna");
+            Assert.Equal("gpt-6-luna", OpenAiModel.FromEnvironment());
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("OPENAI_MODEL", saved);
+        }
+    }
+
     [Fact]
     public void RecordsTheWorkerModelAsTheJsonTheApiReads()
     {
-        var value = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(WorkerInfo.Value("gpt-4o"));
-        Assert.Equal(new Dictionary<string, string> { ["model"] = "gpt-4o" }, value);
+        var value = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(WorkerInfo.Value("gpt-5.6-sol"));
+        Assert.Equal(new Dictionary<string, string> { ["model"] = "gpt-5.6-sol" }, value);
     }
 
     [Fact]
     public void ARedisFailureDoesNotStopTheWorker()
     {
         WorkerInfo.PublishModel(() => throw new StackExchange.Redis.RedisConnectionException(
-            StackExchange.Redis.ConnectionFailureType.UnableToConnect, "no Redis"), "MAF-Supervisor", "gpt-4o");
+            StackExchange.Redis.ConnectionFailureType.UnableToConnect, "no Redis"), "MAF-Supervisor", "gpt-5.6-sol");
     }
 
     [Fact]

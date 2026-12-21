@@ -333,14 +333,14 @@ async def test_config_shows_the_model_a_polling_worker_recorded_and_the_build(ht
 
     async def fake_worker_models(task_queues):
         recorded["queues"] = list(task_queues)
-        return {TASK_QUEUE: "gpt-4o"}
+        return {TASK_QUEUE: "gpt-5.6-sol"}
 
     monkeypatch.setattr(main, "worker_models", fake_worker_models)
     monkeypatch.setenv("DEMO_BUILD", "v-1234abcd")
     body = (await asyncio.to_thread(http.get, "/api/config")).json()
     assert recorded["queues"] == [TASK_QUEUE]
     assert body["build"] == "v-1234abcd"
-    assert body["frameworks"][0]["model"] == "gpt-4o"
+    assert body["frameworks"][0]["model"] == "gpt-5.6-sol"
 
 
 async def test_config_still_answers_without_redis_and_without_a_build(http, monkeypatch):

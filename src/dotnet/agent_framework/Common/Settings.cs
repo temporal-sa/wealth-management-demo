@@ -141,3 +141,14 @@ public static class ClaimCheckSetting
         return Enabled() ? $"Claim check: ON ({setting}; payloads stored in Redis at {RedisConfig.Address()})" : $"Claim check: OFF ({setting})";
     }
 }
+
+/**
+ * The OpenAI model the agents use: OPENAI_MODEL, a bare OpenAI model name, or Default when it's unset or empty. The same
+ * default as the other OpenAI frameworks (src/python/common/openai_model.py, src/typescript/openai_agents/oai_lib/config.ts).
+ */
+public static class OpenAiModel
+{
+    public const string Default = "gpt-5.6-sol";
+
+    public static string FromEnvironment() => Env.Get("OPENAI_MODEL", Default);
+}

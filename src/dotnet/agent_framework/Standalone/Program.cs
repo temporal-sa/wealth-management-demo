@@ -12,7 +12,7 @@ using Microsoft.Extensions.AI;
 using OpenAI;
 using WealthManagement.Common;
 
-var model = Env.Get("OPENAI_MODEL", "gpt-4o");
+var model = OpenAiModel.FromEnvironment();
 var apiKey = Env.Get("OPENAI_API_KEY");
 if (apiKey == "")
 {
@@ -20,7 +20,8 @@ if (apiKey == "")
     return 1;
 }
 // Without Temporal, the OpenAI client's own retries are all there is
-var chatClient = new OpenAIClient(new ApiKeyCredential(apiKey)).GetChatClient(model).AsIChatClient();
+// Reasoning off, as in the Temporal version: OpenAI's reasoning models refuse tools on Chat Completions otherwise
+var chatClient = new ReasoningOffChatClient(new OpenAIClient(new ApiKeyCredential(apiKey)).GetChatClient(model).AsIChatClient());
 var store = DataStore.FromEnvironment();
 
 AIFunction Tool(Delegate method, string name, string description) => AIFunctionFactory.Create(method, name, description);

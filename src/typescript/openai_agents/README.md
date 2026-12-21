@@ -68,8 +68,8 @@ cp scripts/setoaikey.example scripts/setoaikey.sh
 
 The worker start scripts source it; for the standalone chat, source it yourself.
 
-The model is `gpt-4o` by default, as in the Python framework. To use another OpenAI model, set `OPENAI_MODEL` (in
-`scripts/setoaikey.sh`, for example `export OPENAI_MODEL=gpt-4.1`). Every agent uses the same model.
+The model is `gpt-5.6-sol` by default, as in the other OpenAI frameworks. To use another OpenAI model, set `OPENAI_MODEL`
+(in `scripts/setoaikey.sh`, for example `export OPENAI_MODEL=gpt-6-luna`). Every agent uses the same model.
 
 ## Running the demo
 

@@ -66,9 +66,10 @@ put your key in it. `scripts/setoaikey.sh` is git-ignored; never commit a real k
 cp scripts/setoaikey.example scripts/setoaikey.sh
 ```
 
-The worker and chat scripts source it. The model is `gpt-4o` by default, as in the OpenAI Agents frameworks. To use
-another OpenAI model, set `OPENAI_MODEL` (in `scripts/setoaikey.sh`, for example `export OPENAI_MODEL=gpt-4.1`). Every
-agent uses the same model.
+The worker and chat scripts source it. The model is `gpt-5.6-sol` by default, as in the other OpenAI frameworks. To use
+another OpenAI model, set `OPENAI_MODEL` (in `scripts/setoaikey.sh`, for example `export OPENAI_MODEL=gpt-6-luna`).
+Every agent uses the same model. Calls go to OpenAI's Chat Completions API with reasoning off (`reasoning_effort`
+`none`), which OpenAI's reasoning models need there for tool calls.
 
 ## Running the demo
 

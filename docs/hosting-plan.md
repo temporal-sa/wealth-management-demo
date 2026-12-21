@@ -66,7 +66,14 @@ Problems found along the way, each fixed:
 Pure Python's model was chosen by running its scenarios (list, off-topic, add and delete a beneficiary with
 confirmation, close an account, open one through KYC and approval, an LLM outage), two trials each, on Claude Haiku
 5.5, Sonnet 5.5, Gemini 3.5 Flash and Opus 5.5. All passed every check, and Haiku was the fastest. The other
-frameworks run on `gemini-3.8-flash` or `gpt-4o`.
+frameworks run on `gemini-3.8-flash` or `gpt-5.6-sol`.
+
+The four OpenAI frameworks moved off `gpt-4o` before OpenAI shut it down on January 14, 2027
+(temporal-sa/temporal-fieldkit-platform#479). The same scenarios, four trials each, ran on `gpt-5.6-sol` and
+`gpt-6-luna`. `gpt-5.6-sol` passed every check in all four frameworks. `gpt-6-luna` sometimes closed an account
+without asking first (OpenAI Agents, Python) or skipped adding a beneficiary (.NET). Both are reasoning models: on the
+Chat Completions API, which OpenAI Agents (Python), Pydantic AI and .NET use, they refuse function tools unless
+reasoning is off, so those three set `reasoning_effort` to `none`. OpenAI Agents (TypeScript) uses the Responses API.
 
 An API key needs Temporal Cloud's regional endpoint (`<region>.<cloud>.api.temporal.io:7233`) only when the namespace
 allows both mTLS and API keys; a namespace that uses API keys only works on its own endpoint. The platform injects
